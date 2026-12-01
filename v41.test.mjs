@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import * as e from './engine.mjs';
+assert.equal(e.portraitSize(8000),7000);
+assert.equal(e.portraitSize(4000),3500);
+const w=240,h=240,d=new Uint8ClampedArray(w*h*4);for(let y=0;y<h;y++)for(let x=0;x<w;x++)d.set((x-120)**2/65**2+(y-120)**2/95**2<1?[50+(x%20),30+(y%20),25,255]:[240,240,240,255],(y*w+x)*4);
+const m=e.focusBackdrop(d,w,h,7000),p=e.samplePixels(m,w,h,7000);
+assert.equal(m[3],0);assert.equal(m[(120*w+120)*4+3],255);assert.equal(p.length,7000);assert.equal(new Set(p.map(q=>q.x+','+q.y)).size,7000);
+assert.deepEqual(p,e.samplePixels(m,w,h,7000));
+assert.equal(e.showPhase(0).name,'OPENING');assert.equal(e.showPhase(4.5).name,'PORTRAIT');assert.equal(e.showPhase(7).name,'TITLE');assert.equal(e.showPhase(9.5).name,'FINALE');
+assert.equal(e.showPhase(4.5).portrait,1);assert.equal(e.showPhase(7).title,1);
+console.log('PASS 13 V4.1 regression checks');
