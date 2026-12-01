@@ -7,3 +7,6 @@ Photo sampling, perspective-projected procedural globe, morphing particles, thre
 Images are processed locally. No account, API key or dependencies. Video export is real-time; keep the tab visible. Browser codec support and device performance vary. This is Canvas 2D perspective rendering, not Three.js/WebGL. No audio or facial animation.
 ## Deployment
 Static site on Vercel; no build step. 
+
+## V2 clarity
+8,000 default total fleet; at 8,000 exactly 4,000 unique portrait points when enough opaque pixels exist. 4,000 fleet uses 3,500 portrait points. Sparse transparent images may have fewer points. Stratified edge-aware sampling, natural color default, smaller non-additive particle glow, 10 short multicolor bursts with toggle, matched preview duration and aspect, photo upload pauses at clear frame. PNG export selects the clear portrait frame. Press Play to watch the full show. Run pure logic regression tests with `node engine.test.mjs`.
